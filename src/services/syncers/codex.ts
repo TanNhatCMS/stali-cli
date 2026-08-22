@@ -9,9 +9,38 @@ export const CODEX_DIR = path.join(os.homedir(), ".codex");
 export const CODEX_CONFIG_PATH = path.join(CODEX_DIR, "config.toml");
 export const CODEX_AUTH_PATH = path.join(CODEX_DIR, "auth.json");
 
+export interface CodexStatus {
+  configured: boolean;
+  endpoint?: string;
+  model?: string;
+  subagentModel?: string;
+  apiKey?: string;
+}
+
+export async function getCodexStatus(): Promise<CodexStatus> {
+  const parsed = await readTomlFile(CODEX_CONFIG_PATH);
+  const authData = await readJsonFile(CODEX_AUTH_PATH);
+  if (!parsed) {
+    return { configured: false };
+  }
+  const configured = Boolean(
+    parsed.model_provider === "stali" || parsed.model_providers?.stali
+  );
+  return {
+    configured,
+    endpoint:
+      parsed.model_providers?.stali?.base_url ||
+      (configured ? STALI_OPENAI_BASE_URL : undefined),
+    model: parsed.model,
+    subagentModel: parsed.agents?.subagent?.model,
+    apiKey: authData?.OPENAI_API_KEY,
+  };
+}
+
 export async function patchCodexSettings(
   apiKey: string,
-  model = "req/gpt-5.6-sol"
+  model = "req/gpt-5.6-sol",
+  subagentModel?: string
 ): Promise<SyncerResult> {
   try {
     // 1. Backup config.toml and auth.json
@@ -34,7 +63,7 @@ export async function patchCodexSettings(
 
     if (!parsed.agents) parsed.agents = {};
     parsed.agents.subagent = {
-      model: model,
+      model: subagentModel?.trim() || model,
     };
 
     // 4. Write config.toml
@@ -49,19 +78,52 @@ export async function patchCodexSettings(
 
     return {
       toolId: "codex",
-      toolName: "Codex CLI",
+      toolName: "OpenAI Codex CLI",
       success: true,
-      message: "Cấu hình Codex CLI thành công!",
+      message: "Cấu hình OpenAI Codex CLI thành công!",
       configPath: CODEX_CONFIG_PATH,
       backupPath: backupPath || undefined,
     };
   } catch (error: any) {
     return {
       toolId: "codex",
-      toolName: "Codex CLI",
+      toolName: "OpenAI Codex CLI",
       success: false,
-      message: "Lỗi khi cấu hình Codex CLI",
+      message: "Lỗi khi cấu hình OpenAI Codex CLI",
       error: error?.message || String(error),
+    };
+  }
+}
+
+export async function resetCodexSettings(): Promise<SyncerResult> {
+  try {
+    const backupPath = await createTimestampBackup(CODEX_CONFIG_PATH);
+    const parsed = (await readTomlFile(CODEX_CONFIG_PATH)) || {};
+    if (parsed.model_providers?.stali) {
+      delete parsed.model_providers.stali;
+    }
+    if (parsed.model_provider === "stali") {
+      delete parsed.model_provider;
+    }
+    if (parsed.agents?.subagent) {
+      delete parsed.agents.subagent;
+    }
+    await writeTomlFile(CODEX_CONFIG_PATH, parsed);
+    return {
+      toolId: "codex",
+      toolName: "OpenAI Codex CLI",
+      success: true,
+      message: "Đã reset cấu hình OpenAI Codex CLI về mặc định!",
+      configPath: CODEX_CONFIG_PATH,
+      backupPath: backupPath || undefined,
+    };
+  } catch (e: any) {
+    return {
+      toolId: "codex",
+      toolName: "OpenAI Codex CLI",
+      success: false,
+      message: "Lỗi khi reset OpenAI Codex CLI",
+      error: e?.message || String(e),
     };
   }
 }
