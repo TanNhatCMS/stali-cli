@@ -1,0 +1,50 @@
+{
+  "name": "stali-cli",
+  "version": "1.0.0",
+  "description": "Interactive CLI tool and configuration manager for Stali API (https://api.stali.vn)",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "stali": "./bin/stali.js",
+    "stali-cli": "./bin/stali.js"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outfile dist/index.js --target node",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "stali",
+    "cli",
+    "ai",
+    "claude",
+    "codex",
+    "deepseek",
+    "llm",
+    "ink",
+    "bun"
+  ],
+  "author": "KietNT",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^6.0.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^15.0.0",
+    "confbox": "^0.2.4",
+    "ink": "^7.1.1",
+    "ink-gradient": "^4.0.1",
+    "ink-select-input": "^6.2.0",
+    "ink-spinner": "^5.0.0",
+    "ink-text-input": "^6.0.0",
+    "react": "^19.2.8",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "react-devtools-core": "^7.0.1",
+    "typescript": "^7.0.2"
+  }
+}
