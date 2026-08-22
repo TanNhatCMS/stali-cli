@@ -5,15 +5,24 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "stali": "./bin/stali.js",
-    "stali-cli": "./bin/stali.js"
+    "stali": "./bin/stali.js"
   },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "bun run src/index.ts",
     "dev": "bun run --watch src/index.ts",
-    "build": "bun build src/index.ts --outfile dist/index.js --target node",
+    "build": "bun scripts/build.ts",
+    "pack:cli": "bun run build && npm pack",
+    "publish:cli": "bun run build && npm publish",
+    "prepublishOnly": "bun run build",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "bun test"
   },
   "keywords": [
     "stali",
@@ -42,6 +51,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.0",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",
     "react-devtools-core": "^7.0.1",
