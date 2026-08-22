@@ -27,9 +27,13 @@ export const AppSelect: React.FC<AppSelectProps> = ({ onSelect }) => {
   return (
     <Card title="🎯 CHỌN ỨNG DỤNG CẦN CẤU HÌNH STALI API" borderColor="cyan">
       <Box flexDirection="column" gap={1}>
-        <Text color="gray">Dùng phím mũi tên [ ↑ ] [ ↓ ] để di chuyển và nhấn [ Enter ] để chọn:</Text>
-
         <SelectInput items={items} onSelect={(item) => onSelect(item.value)} />
+
+        <Box justifyContent="center" marginTop={1}>
+          <Text color="gray">
+            💡 [ ↑ ][ ↓ ] Di chuyển | [ Enter ] Chọn
+          </Text>
+        </Box>
       </Box>
     </Card>
   );
