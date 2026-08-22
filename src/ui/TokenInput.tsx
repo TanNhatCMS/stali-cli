@@ -20,7 +20,7 @@ export const TokenInput: React.FC<TokenInputProps> = ({
   const [token, setToken] = useState(existingToken);
 
   return (
-    <Card title="🔑 BƯỚC 1: XÁC THỰC STALI API TOKEN" borderColor="magenta">
+    <Card title="🔑 XÁC THỰC STALI API TOKEN" borderColor="magenta">
       <Box flexDirection="column" gap={1}>
         <Text>
           Nhập Stali API Token của bạn (bắt đầu bằng <Text color="yellow">sk-stali-...</Text>):

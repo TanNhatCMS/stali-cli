@@ -9,19 +9,23 @@ interface AppSelectProps {
 }
 
 export const AppSelect: React.FC<AppSelectProps> = ({ onSelect }) => {
+  const activeTools = SUPPORTED_TOOLS.filter(
+    (tool) => tool.id === "claude" || tool.id === "codex"
+  );
+
   const items = [
-    {
-      label: "⚡ Cả Claude Code & Codex CLI (Khuyên dùng)",
-      value: "all-primary",
-    },
-    ...SUPPORTED_TOOLS.map((tool) => ({
-      label: `${tool.icon} ${tool.name} (${tool.protocol.toUpperCase()}) - ${tool.description}`,
+    ...activeTools.map((tool) => ({
+      label: `${tool.icon} ${tool.name}`,
       value: tool.id,
     })),
+    {
+      label: "⬅️  Quay lại Menu chính",
+      value: "back",
+    },
   ];
 
   return (
-    <Card title="🎯 BƯỚC 3: CHỌN ỨNG DỤNG CẦN CÀI ĐẶT STALI API" borderColor="cyan">
+    <Card title="🎯 CHỌN ỨNG DỤNG CẦN CẤU HÌNH STALI API" borderColor="cyan">
       <Box flexDirection="column" gap={1}>
         <Text color="gray">Dùng phím mũi tên [ ↑ ] [ ↓ ] để di chuyển và nhấn [ Enter ] để chọn:</Text>
 
