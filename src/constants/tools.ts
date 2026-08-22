@@ -14,7 +14,7 @@ export const SUPPORTED_TOOLS: ToolDefinition[] = [
   },
   {
     id: "codex",
-    name: "Codex CLI",
+    name: "OpenAI Codex CLI / App",
     command: "codex",
     protocol: "openai",
     description: "OpenAI Codex CLI (config.toml & auth.json)",
