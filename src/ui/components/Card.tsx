@@ -3,12 +3,14 @@ import { Box, Text } from "ink";
 
 interface CardProps {
   title?: string;
+  subtitle?: string;
   borderColor?: string;
   children: React.ReactNode;
 }
 
 export const Card: React.FC<CardProps> = ({
   title,
+  subtitle,
   borderColor = "cyan",
   children,
 }) => {
@@ -21,11 +23,14 @@ export const Card: React.FC<CardProps> = ({
       paddingY={0}
       marginY={1}
     >
-      {title && (
-        <Box marginBottom={1}>
-          <Text bold color={borderColor}>
-            {title}
-          </Text>
+      {(title || subtitle) && (
+        <Box marginBottom={1} flexDirection="column">
+          {title && (
+            <Text bold color={borderColor}>
+              {title}
+            </Text>
+          )}
+          {subtitle && <Text color="gray">{subtitle}</Text>}
         </Box>
       )}
       {children}
